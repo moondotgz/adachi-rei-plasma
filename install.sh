@@ -2,6 +2,7 @@
 # Installs the Adachi Rei colours for a MacTahoe Plasma 6 desktop.
 #   ./install.sh             install and switch to them
 #   ./install.sh --no-apply  only install, pick them yourself in System Settings
+#   ./install.sh --glass     also turn your app icons into tinted glass
 #   ./install.sh --remove    go back to MacTahoe and delete them
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
@@ -21,7 +22,7 @@ switch() { # colours, Kvantum, icons, GTK
 
 if [ "${1:-}" = --remove ]; then
   switch MacTahoeDark MacTahoeDark MacTahoe-dark MacTahoe-Dark
-  rm -rf "$data/color-schemes/AdachiRei.colors" "$conf/Kvantum/AdachiReiDark" "$conf/ghostty/themes/Adachi Rei" "$data/icons/AdachiRei" "$HOME/.themes/AdachiRei-Dark"
+  rm -rf "$data/color-schemes/AdachiRei.colors" "$conf/Kvantum/AdachiReiDark" "$conf/ghostty/themes/Adachi Rei" "$data/icons/AdachiRei" "$data/icons/AdachiRei-Glass" "$HOME/.themes/AdachiRei-Dark"
   echo "Removed. If you use Ghostty, change its theme line as well."; exit
 fi
 
@@ -29,12 +30,19 @@ install -Dm644 -t "$data/color-schemes" "$here/color-schemes/AdachiRei.colors"
 install -Dm644 -t "$conf/Kvantum/AdachiReiDark" "$here"/Kvantum/AdachiReiDark/*
 install -Dm644 -t "$conf/ghostty/themes" "$here/ghostty/Adachi Rei"
 python3 "$here/build.py"
-if [ "${1:-}" != --no-apply ]; then
+glass=0
+for a in "$@"; do if [ "$a" = --glass ]; then glass=1; fi; done
+if [ $glass = 1 ]; then
+  command -v rsvg-convert >/dev/null && python3 -c 'import PIL' 2>/dev/null || { echo "--glass needs rsvg-convert (librsvg) and Pillow (python-pillow)" >&2; exit 1; }
+  python3 -W ignore "$here/glass-icons/build.py"
+fi
+if [[ " $* " != *" --no-apply "* ]]; then
   b=${XDG_STATE_HOME:-$HOME/.local/state}/adachi-rei/backup-$(date +%Y%m%d-%H%M%S); mkdir -p "$b"
   for f in "$conf/kdeglobals" "$conf/Kvantum/kvantum.kvconfig" "$css"; do if [ -f "$f" ]; then cp "$f" "$b/"; fi; done
   gtk=AdachiRei-Dark icon=AdachiRei
   [ -d "$HOME/.themes/AdachiRei-Dark" ] || gtk=MacTahoe-Dark
   [ -d "$data/icons/AdachiRei" ] || icon=MacTahoe-dark
+  if [ $glass = 1 ]; then icon=AdachiRei-Glass; fi
   switch AdachiRei AdachiReiDark "$icon" "$gtk"
   echo "Done, restart open apps. Backup: $b"
 fi
