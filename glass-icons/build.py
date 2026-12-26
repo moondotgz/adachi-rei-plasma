@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from apps import LOGOS, SKIP, SYMBOLS
+from apps import EXTRA, LOGOS, SKIP, SYMBOLS
 
 HERE = Path(__file__).resolve().parent
 THEME = Path.home() / ".local/share/icons/AdachiRei-Glass"
@@ -208,7 +208,7 @@ def main():
         notes.append(f"{name:<10} {a} -> {b}")
     done = {t for *_, targets in ICONS.values() for t in targets}
     with concurrent.futures.ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:
-        results = list(pool.map(build_other, sorted(installed() - done)))
+        results = list(pool.map(build_other, sorted((installed() | EXTRA) - done)))
     for kind in ("logo", "symbol", "own art", None):
         names = [n for n, k in results if k == kind]
         print(f"{kind or 'no icon found, skipped'}: {len(names)}", names if not kind else "")

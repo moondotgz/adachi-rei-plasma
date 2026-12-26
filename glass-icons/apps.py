@@ -29,6 +29,8 @@ com.github.PintaProject.Pinta=paint-brush org.freedesktop.Piper=mouse-simple kon
 QDiskInfo=hard-drive qv4l2=webcam qvidcap=video-camera preferences-desktop-theme=paint-roller org.cachyos.scx-manager=sliders sieveeditor=funnel soundux=speaker-high
 spectacle=camera net.mkiol.SpeechNote=microphone dev.lizardbyte.app.Sunshine=sun utilities-system-monitor=pulse vmware-netcfg=network
 org.pulseaudio.pavucontrol=sliders-horizontal vkcube=cube vkcubepp=cube wine=wine winetricks=wine org.gnome.Epiphany=globe hypnotix=television
-com.usebottles.bottles=beer-bottle preferences-system-windows-script-test=squares-four org.nicotine_plus.Nicotine=share-network""".split())
+com.usebottles.bottles=beer-bottle preferences-system-windows-script-test=squares-four org.nicotine_plus.Nicotine=share-network pinentry=key""".split())
+# Helpers that are hidden from the menu but still show a window.
+EXTRA = {"pinentry"}
 # Left alone: the trash, and an icon Plasma also uses as a small line symbol.
 SKIP = {"user-trash", "computer-apple-ipad-symbolic", ""}
