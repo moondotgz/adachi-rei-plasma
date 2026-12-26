@@ -71,6 +71,7 @@ def build_icons():
                 shutil.copyfile(src / "places" / d / n, dst / "places" / d / n)
     index = ["[Icon Theme]", "Name=Adachi Rei", "Comment=MacTahoe dark with orange folders",
              "Inherits=MacTahoe-dark,hicolor,breeze", "Example=folder",
+             "FollowsColorScheme=true",  # lets Plasma tint the small line icons, they are black without it
              "Directories=" + ",".join(["places/scalable"] + ["places/" + d for d in sizes]), "",
              "[places/scalable]", "Size=64", "MinSize=32", "MaxSize=512", "Type=Scalable", "Context=Places"]
     for d in sizes:
