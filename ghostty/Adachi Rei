@@ -1,0 +1,23 @@
+# Taken from the Adachi Rei wallpaper: slate bridge, orange hair, mauve jacket, phone glow.
+background = #20232b
+foreground = #d6d2e0
+cursor-color = #ee7450
+cursor-text = #20232b
+selection-background = #7a4a45
+selection-foreground = #ffffff
+palette = 0=#373f4b
+palette = 1=#e8554a
+palette = 2=#7fae9e
+palette = 3=#e9a15b
+palette = 4=#9faae7
+palette = 5=#c58fa8
+palette = 6=#84b4c4
+palette = 7=#c9c5d6
+palette = 8=#807d93
+palette = 9=#ff7f66
+palette = 10=#9dcaba
+palette = 11=#f6c083
+palette = 12=#bcc5f7
+palette = 13=#e0aac3
+palette = 14=#a6d0de
+palette = 15=#f4f1fa
